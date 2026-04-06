@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP LOG ANALYTICS - Modern IP Logging API Dashboard</title>
+    <meta name="description" content="IP Logger Dashboard - Visualize incoming request IP addresses with high performance analytics.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-background">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h1>IP Logger <span>Pro</span></h1>
+            </div>
+            <div class="status-badge" id="statusBadge">
+                <span class="pulse"></span> Live Status: Active
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card glass" id="totalLogsCard">
+                <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+                <div class="stat-info">
+                    <span class="label">Total Logs</span>
+                    <span class="value" id="totalLogs">0</span>
+                </div>
+            </div>
+            <div class="stat-card glass" id="uniqueIpsCard">
+                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="stat-info">
+                    <span class="label">Unique IPs</span>
+                    <span class="value" id="uniqueIps">0</span>
+                </div>
+            </div>
+            <div class="stat-card glass" id="topIpCard">
+                <div class="stat-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div class="stat-info">
+                    <span class="label">Top Visitor</span>
+                    <span class="value" id="topIp">N/A</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="filter-section glass">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="ipFilter" placeholder="Filter by IP address...">
+            </div>
+            <div class="date-box">
+                <i class="fa-solid fa-calendar-alt"></i>
+                <input type="date" id="dateFilter">
+            </div>
+            <button class="btn btn-primary" id="refreshBtn">
+                <i class="fa-solid fa-rotate"></i> Refresh
+            </button>
+        </section>
+
+        <main class="logs-container glass">
+            <div class="table-header">
+                <h2>Real-time Traffic</h2>
+                <span class="log-count" id="logCount">Recent 0 entries</span>
+            </div>
+            <div class="table-wrapper">
+                <table id="logsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>IP ADDRESS</th>
+                            <th>METHOD</th>
+                            <th>ENDPOINT</th>
+                            <th>USER AGENT</th>
+                            <th>TIMESTAMP</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logsBody">
+                        <!-- Rows populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fa-solid fa-ghost"></i>
+                <p>No matching logs found.</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Admin IP Logging System. High Security Monitoring Enabled.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
